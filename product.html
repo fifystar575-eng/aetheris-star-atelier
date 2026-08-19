@@ -12,22 +12,29 @@
 
     <title>Product Details | Aetheris Star Atelier</title>
 
+
     <style>
 
         * {
             box-sizing: border-box;
         }
 
+
         body {
+
             margin: 0;
+
             font-family: Arial, sans-serif;
+
             background:
                 linear-gradient(
                     135deg,
                     #fff7fb,
                     #f7f0ff
                 );
+
             color: #4b3658;
+
         }
 
 
@@ -36,15 +43,44 @@
         ======================================== */
 
         .page {
+
             min-height: 100vh;
-            padding: 40px 20px 70px;
+
+            padding:
+                40px
+                20px
+                70px;
+
         }
 
 
         .container {
+
             width: 100%;
+
             max-width: 1150px;
+
             margin: 0 auto;
+
+        }
+
+
+        /* ========================================
+           TOP NAVIGATION
+        ======================================== */
+
+        .top-navigation {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
         }
 
 
@@ -53,34 +89,128 @@
         ======================================== */
 
         .back-button {
+
             display: inline-flex;
+
             align-items: center;
+
+            justify-content: center;
+
             gap: 8px;
 
-            padding: 10px 18px;
+            padding:
+                10px
+                18px;
 
             border-radius: 30px;
 
-            background: rgba(255,255,255,0.85);
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.85
+                );
 
             color: #7d4f91;
 
-            text-decoration: none;
+            border: none;
+
+            cursor: pointer;
+
+            font-family: Arial, sans-serif;
 
             font-size: 14px;
+
             font-weight: bold;
 
             box-shadow:
                 0 5px 20px
-                rgba(150,100,170,0.12);
+                rgba(
+                    150,
+                    100,
+                    170,
+                    0.12
+                );
 
-            margin-bottom: 25px;
+            transition:
+                0.2s;
 
-            transition: 0.2s;
         }
 
+
         .back-button:hover {
-            transform: translateY(-2px);
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        /* ========================================
+           CART BUTTON
+        ======================================== */
+
+        .cart-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding:
+                10px
+                18px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f3d9fa,
+                    #dfc4f2
+                );
+
+            color: #70417f;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 20px
+                rgba(
+                    150,
+                    100,
+                    170,
+                    0.15
+                );
+
+            transition:
+                0.2s;
+
+        }
+
+
+        .cart-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(
+                    150,
+                    100,
+                    170,
+                    0.22
+                );
+
         }
 
 
@@ -99,7 +229,12 @@
             gap: 45px;
 
             background:
-                rgba(255,255,255,0.9);
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.9
+                );
 
             border-radius: 30px;
 
@@ -107,7 +242,12 @@
 
             box-shadow:
                 0 15px 45px
-                rgba(130,80,160,0.12);
+                rgba(
+                    130,
+                    80,
+                    160,
+                    0.12
+                );
 
         }
 
@@ -117,7 +257,9 @@
         ======================================== */
 
         .image-section {
+
             min-width: 0;
+
         }
 
 
@@ -145,11 +287,13 @@
         .main-image {
 
             width: 100%;
+
             height: 100%;
 
             object-fit: contain;
 
             display: none;
+
         }
 
 
@@ -162,6 +306,7 @@
             text-align: center;
 
             padding: 20px;
+
         }
 
 
@@ -187,6 +332,7 @@
         .thumbnail {
 
             width: 75px;
+
             height: 75px;
 
             flex: 0 0 auto;
@@ -197,22 +343,30 @@
 
             cursor: pointer;
 
-            border: 2px solid transparent;
+            border:
+                2px solid transparent;
 
             background: #f7f0fa;
 
-            transition: 0.2s;
+            transition:
+                0.2s;
 
         }
 
 
         .thumbnail:hover {
-            transform: translateY(-2px);
+
+            transform:
+                translateY(-2px);
+
         }
 
 
         .thumbnail.active {
-            border-color: #b77acb;
+
+            border-color:
+                #b77acb;
+
         }
 
 
@@ -221,7 +375,10 @@
         ======================================== */
 
         .product-info {
-            padding: 5px 0;
+
+            padding:
+                5px 0;
+
         }
 
 
@@ -229,7 +386,9 @@
 
             display: inline-block;
 
-            padding: 7px 13px;
+            padding:
+                7px
+                13px;
 
             border-radius: 20px;
 
@@ -248,7 +407,8 @@
 
         .product-title {
 
-            margin: 0 0 12px;
+            margin:
+                0 0 12px;
 
             font-size: 34px;
 
@@ -291,7 +451,8 @@
 
         .section-title {
 
-            margin: 0 0 12px;
+            margin:
+                0 0 12px;
 
             font-size: 15px;
 
@@ -323,31 +484,41 @@
 
             gap: 15px;
 
-            padding: 13px 16px;
+            padding:
+                13px
+                16px;
 
             border-radius: 15px;
 
-            border: 2px solid #eadcf0;
+            border:
+                2px solid
+                #eadcf0;
 
             background: #fff;
 
             cursor: pointer;
 
-            transition: 0.2s;
+            transition:
+                0.2s;
 
         }
 
 
         .variant-option:hover {
-            border-color: #c792d5;
+
+            border-color:
+                #c792d5;
+
         }
 
 
         .variant-option.selected {
 
-            border-color: #a96bbd;
+            border-color:
+                #a96bbd;
 
-            background: #fbf4fd;
+            background:
+                #fbf4fd;
 
         }
 
@@ -366,9 +537,11 @@
         .variant-radio {
 
             width: 17px;
+
             height: 17px;
 
-            accent-color: #a96bbd;
+            accent-color:
+                #a96bbd;
 
         }
 
@@ -411,12 +584,16 @@
 
 
         .stock-status.available {
+
             color: #5c8b68;
+
         }
 
 
         .stock-status.out {
+
             color: #bd6570;
+
         }
 
 
@@ -445,7 +622,9 @@
 
             border-radius: 12px;
 
-            border: 1px solid #dcc9e3;
+            border:
+                1px solid
+                #dcc9e3;
 
             text-align: center;
 
@@ -487,15 +666,24 @@
 
             box-shadow:
                 0 8px 20px
-                rgba(150,90,180,0.22);
+                rgba(
+                    150,
+                    90,
+                    180,
+                    0.22
+                );
 
-            transition: 0.2s;
+            transition:
+                0.2s;
 
         }
 
 
         .add-cart-button:hover {
-            transform: translateY(-2px);
+
+            transform:
+                translateY(-2px);
+
         }
 
 
@@ -503,7 +691,8 @@
 
             opacity: 0.5;
 
-            cursor: not-allowed;
+            cursor:
+                not-allowed;
 
             transform: none;
 
@@ -599,7 +788,16 @@
 
 
             .product-title {
+
                 font-size: 28px;
+
+            }
+
+
+            .top-navigation {
+
+                flex-wrap: wrap;
+
             }
 
         }
@@ -617,17 +815,34 @@
     <div class="container">
 
 
-        <!-- BACK BUTTON -->
+        <!-- ========================================
+             TOP NAVIGATION
+        ======================================== -->
 
-        <a
-            href="javascript:history.back()"
-            class="back-button"
-        >
-            ← Back to Catalogue
-        </a>
+        <div class="top-navigation">
+
+            <button
+                type="button"
+                class="back-button"
+                onclick="goToMenu()"
+            >
+                ← Back to Menu
+            </button>
 
 
-        <!-- LOADING -->
+            <a
+                href="cart.html"
+                class="cart-button"
+            >
+                ♡ View Cart
+            </a>
+
+        </div>
+
+
+        <!-- ========================================
+             LOADING
+        ======================================== -->
 
         <div
             id="loading"
@@ -637,7 +852,9 @@
         </div>
 
 
-        <!-- ERROR -->
+        <!-- ========================================
+             ERROR
+        ======================================== -->
 
         <div
             id="error-box"
@@ -646,7 +863,9 @@
         ></div>
 
 
-        <!-- PRODUCT -->
+        <!-- ========================================
+             PRODUCT
+        ======================================== -->
 
         <div
             id="product-card"
@@ -655,9 +874,7 @@
         >
 
 
-            <!-- ========================================
-                 IMAGE SECTION
-            ======================================== -->
+            <!-- IMAGE SECTION -->
 
             <div class="image-section">
 
@@ -668,6 +885,7 @@
                         class="main-image"
                         alt="Product image"
                     >
+
 
                     <div
                         id="image-placeholder"
@@ -687,9 +905,7 @@
             </div>
 
 
-            <!-- ========================================
-                 PRODUCT INFORMATION
-            ======================================== -->
+            <!-- PRODUCT INFORMATION -->
 
             <div class="product-info">
 
@@ -718,15 +934,14 @@
                 ></div>
 
 
-                <!-- ========================================
-                     VARIANTS
-                ======================================== -->
+                <!-- VARIANTS -->
 
                 <div id="variant-section">
 
                     <div class="section-title">
                         Select Variant
                     </div>
+
 
                     <div
                         id="variant-list"
@@ -736,9 +951,7 @@
                 </div>
 
 
-                <!-- ========================================
-                     STOCK
-                ======================================== -->
+                <!-- STOCK -->
 
                 <div
                     id="stock-status"
@@ -746,15 +959,14 @@
                 ></div>
 
 
-                <!-- ========================================
-                     QUANTITY
-                ======================================== -->
+                <!-- QUANTITY -->
 
                 <div class="quantity-row">
 
                     <div class="section-title">
                         Quantity
                     </div>
+
 
                     <input
                         id="quantity-input"
@@ -767,9 +979,7 @@
                 </div>
 
 
-                <!-- ========================================
-                     ADD TO CART
-                ======================================== -->
+                <!-- ADD TO CART -->
 
                 <button
                     id="add-cart-button"
@@ -806,6 +1016,18 @@
 
 
     // ========================================
+    // BACK TO MAIN MENU
+    // ========================================
+
+    function goToMenu() {
+
+        window.location.href =
+            "https://aetherisstaratelier.my.canva.site/page-2";
+
+    }
+
+
+    // ========================================
     // GET PRODUCT ID FROM URL
     // ========================================
 
@@ -813,6 +1035,7 @@
         new URLSearchParams(
             window.location.search
         );
+
 
     const productId =
         params.get("id");
@@ -823,52 +1046,88 @@
     // ========================================
 
     const loading =
-        document.getElementById("loading");
+        document.getElementById(
+            "loading"
+        );
+
 
     const errorBox =
-        document.getElementById("error-box");
+        document.getElementById(
+            "error-box"
+        );
+
 
     const productCard =
-        document.getElementById("product-card");
+        document.getElementById(
+            "product-card"
+        );
+
 
     const title =
-        document.getElementById("product-title");
+        document.getElementById(
+            "product-title"
+        );
+
 
     const category =
-        document.getElementById("product-category");
+        document.getElementById(
+            "product-category"
+        );
+
 
     const description =
-        document.getElementById("product-description");
+        document.getElementById(
+            "product-description"
+        );
+
 
     const idDisplay =
-        document.getElementById("product-id");
+        document.getElementById(
+            "product-id"
+        );
+
 
     const mainImage =
-        document.getElementById("main-image");
+        document.getElementById(
+            "main-image"
+        );
+
 
     const imagePlaceholder =
-        document.getElementById("image-placeholder");
+        document.getElementById(
+            "image-placeholder"
+        );
+
 
     const thumbnailContainer =
         document.getElementById(
             "thumbnail-container"
         );
 
+
     const variantList =
-        document.getElementById("variant-list");
+        document.getElementById(
+            "variant-list"
+        );
+
 
     const stockStatus =
-        document.getElementById("stock-status");
+        document.getElementById(
+            "stock-status"
+        );
+
 
     const quantityInput =
         document.getElementById(
             "quantity-input"
         );
 
+
     const addCartButton =
         document.getElementById(
             "add-cart-button"
         );
+
 
     const statusMessage =
         document.getElementById(
@@ -887,13 +1146,20 @@
 
     function showError(message) {
 
-        loading.style.display = "none";
+        loading.style.display =
+            "none";
 
-        productCard.style.display = "none";
 
-        errorBox.style.display = "block";
+        productCard.style.display =
+            "none";
+
+
+        errorBox.style.display =
+            "block";
+
 
         errorBox.innerHTML =
+
             `
                 <h2>♡ Product Not Found ♡</h2>
 
@@ -934,7 +1200,8 @@
                         },
 
                         body: JSON.stringify({
-                            action: "getProducts"
+                            action:
+                                "getProducts"
                         })
                     }
                 );
@@ -958,6 +1225,14 @@
                 result
             );
 
+    alert(
+    "Products received: " +
+    (
+        result.products
+            ? result.products.length
+            : "NO PRODUCTS"
+    )
+);
 
             if (
                 !result ||
@@ -978,17 +1253,23 @@
                 result.products.find(
                     function(item) {
 
-                        return String(
-                            item.productId
-                        )
-                        .trim()
-                        .toUpperCase()
-                        ===
-                        String(
-                            productId
-                        )
-                        .trim()
-                        .toUpperCase();
+                        return (
+
+                            String(
+                                item.productId
+                            )
+                            .trim()
+                            .toUpperCase()
+
+                            ===
+
+                            String(
+                                productId
+                            )
+                            .trim()
+                            .toUpperCase()
+
+                        );
 
                     }
                 );
@@ -1007,9 +1288,13 @@
             }
 
 
-            currentProduct = product;
+            currentProduct =
+                product;
 
-            renderProduct(product);
+
+            renderProduct(
+                product
+            );
 
 
         } catch (error) {
@@ -1018,6 +1303,7 @@
                 "Product Loading Error:",
                 error
             );
+
 
             showError(
                 error.message ||
@@ -1035,9 +1321,12 @@
 
     function renderProduct(product) {
 
-        loading.style.display = "none";
+        loading.style.display =
+            "none";
 
-        productCard.style.display = "grid";
+
+        productCard.style.display =
+            "grid";
 
 
         title.textContent =
@@ -1060,27 +1349,15 @@
             "No product description available.";
 
 
-        // ========================================
-        // IMAGES
-        // ========================================
-
         renderImages(
             product.images || []
         );
 
 
-        // ========================================
-        // VARIANTS
-        // ========================================
-
         renderVariants(
             product.variants || []
         );
 
-
-        // ========================================
-        // STOCK
-        // ========================================
 
         if (
             product.unlimited === true
@@ -1089,14 +1366,18 @@
             stockStatus.textContent =
                 "♡ Available • Unlimited Stock";
 
+
             stockStatus.className =
                 "stock-status available";
+
 
             quantityInput.removeAttribute(
                 "max"
             );
 
-            addCartButton.disabled = false;
+
+            addCartButton.disabled =
+                false;
 
 
         } else {
@@ -1112,8 +1393,10 @@
                 stockStatus.textContent =
                     "♡ Currently Out of Stock";
 
+
                 stockStatus.className =
                     "stock-status out";
+
 
                 addCartButton.disabled =
                     true;
@@ -1126,11 +1409,14 @@
                     stock +
                     " available";
 
+
                 stockStatus.className =
                     "stock-status available";
 
+
                 quantityInput.max =
                     stock;
+
 
                 addCartButton.disabled =
                     false;
@@ -1148,12 +1434,9 @@
 
     function renderImages(images) {
 
-        thumbnailContainer.innerHTML = "";
+        thumbnailContainer.innerHTML =
+            "";
 
-
-        // ----------------------------------------
-        // NO IMAGES
-        // ----------------------------------------
 
         if (
             !images ||
@@ -1163,37 +1446,28 @@
             mainImage.style.display =
                 "none";
 
+
             imagePlaceholder.style.display =
                 "block";
+
 
             return;
 
         }
 
 
-        // ----------------------------------------
-        // HAS IMAGES
-        // ----------------------------------------
-
         imagePlaceholder.style.display =
             "none";
+
 
         mainImage.style.display =
             "block";
 
 
-        // ----------------------------------------
-        // FIRST IMAGE
-        // ----------------------------------------
-
         setMainImage(
             images[0]
         );
 
-
-        // ----------------------------------------
-        // THUMBNAILS
-        // ----------------------------------------
 
         images.forEach(
             function(url, index) {
@@ -1210,7 +1484,9 @@
 
 
                 const convertedUrl =
-                    convertDriveUrl(url);
+                    convertDriveUrl(
+                        url
+                    );
 
 
                 thumbnail.src =
@@ -1230,10 +1506,6 @@
                     "Product image " +
                     (index + 1);
 
-
-                // ----------------------------------------
-                // THUMBNAIL CLICK
-                // ----------------------------------------
 
                 thumbnail.addEventListener(
                     "click",
@@ -1266,10 +1538,6 @@
                     }
                 );
 
-
-                // ----------------------------------------
-                // THUMBNAIL ERROR
-                // ----------------------------------------
 
                 thumbnail.addEventListener(
                     "error",
@@ -1309,11 +1577,6 @@
             String(url).trim();
 
 
-        // ----------------------------------------
-        // FORMAT 1:
-        // drive.google.com/file/d/FILE_ID/view
-        // ----------------------------------------
-
         let match =
             text.match(
                 /\/file\/d\/([a-zA-Z0-9_-]+)/
@@ -1333,11 +1596,6 @@
 
         }
 
-
-        // ----------------------------------------
-        // FORMAT 2:
-        // drive.google.com/open?id=FILE_ID
-        // ----------------------------------------
 
         match =
             text.match(
@@ -1359,11 +1617,6 @@
         }
 
 
-        // ----------------------------------------
-        // FORMAT 3:
-        // Already thumbnail URL
-        // ----------------------------------------
-
         if (
             text.includes(
                 "drive.google.com/thumbnail"
@@ -1374,11 +1627,6 @@
 
         }
 
-
-        // ----------------------------------------
-        // FORMAT 4:
-        // Already converted UC URL
-        // ----------------------------------------
 
         if (
             text.includes(
@@ -1411,10 +1659,6 @@
         }
 
 
-        // ----------------------------------------
-        // NORMAL URL
-        // ----------------------------------------
-
         return text;
 
     }
@@ -1427,7 +1671,9 @@
     function setMainImage(url) {
 
         const imageUrl =
-            convertDriveUrl(url);
+            convertDriveUrl(
+                url
+            );
 
 
         console.log(
@@ -1483,11 +1729,16 @@
     // RENDER VARIANTS
     // ========================================
 
-    function renderVariants(variants) {
+    function renderVariants(
+        variants
+    ) {
 
-        variantList.innerHTML = "";
+        variantList.innerHTML =
+            "";
 
-        selectedVariant = null;
+
+        selectedVariant =
+            null;
 
 
         if (
@@ -1499,6 +1750,7 @@
                 "variant-section"
             ).style.display =
                 "none";
+
 
             return;
 
@@ -1512,7 +1764,10 @@
 
 
         variants.forEach(
-            function(variant, index) {
+            function(
+                variant,
+                index
+            ) {
 
                 const option =
                     document.createElement(
@@ -1543,11 +1798,14 @@
                 radio.type =
                     "radio";
 
+
                 radio.name =
                     "product-variant";
 
+
                 radio.className =
                     "variant-radio";
+
 
                 radio.value =
                     index;
@@ -1562,6 +1820,7 @@
                 name.className =
                     "variant-name";
 
+
                 name.textContent =
                     variant.name;
 
@@ -1575,6 +1834,7 @@
                 price.className =
                     "variant-price";
 
+
                 price.textContent =
                     "RM " +
                     Number(
@@ -1586,6 +1846,7 @@
                     radio
                 );
 
+
                 left.appendChild(
                     name
                 );
@@ -1595,14 +1856,11 @@
                     left
                 );
 
+
                 option.appendChild(
                     price
                 );
 
-
-                // ----------------------------------------
-                // VARIANT CHANGE
-                // ----------------------------------------
 
                 radio.addEventListener(
                     "change",
@@ -1640,10 +1898,6 @@
                 );
 
 
-                // ----------------------------------------
-                // AUTO SELECT FIRST
-                // ----------------------------------------
-
                 if (
                     index === 0
                 ) {
@@ -1651,8 +1905,10 @@
                     radio.checked =
                         true;
 
+
                     selectedVariant =
                         variant;
+
 
                     option.classList.add(
                         "selected"
@@ -1727,10 +1983,6 @@
             }
 
 
-            // ----------------------------------------
-            // STOCK CHECK
-            // ----------------------------------------
-
             if (
                 currentProduct.unlimited !== true
             ) {
@@ -1757,10 +2009,6 @@
             }
 
 
-            // ----------------------------------------
-            // VARIANT CHECK
-            // ----------------------------------------
-
             if (
                 currentProduct.variants &&
                 currentProduct.variants.length > 0 &&
@@ -1776,10 +2024,6 @@
 
             }
 
-
-            // ----------------------------------------
-            // CART ITEM
-            // ----------------------------------------
 
             const cartItem = {
 
@@ -1816,10 +2060,6 @@
             };
 
 
-            // ----------------------------------------
-            // GET EXISTING CART
-            // ----------------------------------------
-
             let cart = [];
 
 
@@ -1839,34 +2079,31 @@
                     error
                 );
 
+
                 cart = [];
 
             }
 
-
-            // ----------------------------------------
-            // FIND EXISTING ITEM
-            // ----------------------------------------
 
             const existingIndex =
                 cart.findIndex(
                     function(item) {
 
                         return (
+
                             item.productId ===
                             cartItem.productId
+
                             &&
+
                             item.variant ===
                             cartItem.variant
+
                         );
 
                     }
                 );
 
-
-            // ----------------------------------------
-            // UPDATE OR ADD
-            // ----------------------------------------
 
             if (
                 existingIndex !== -1
@@ -1886,19 +2123,11 @@
             }
 
 
-            // ----------------------------------------
-            // SAVE CART
-            // ----------------------------------------
-
             localStorage.setItem(
                 "aetherisCart",
                 JSON.stringify(cart)
             );
 
-
-            // ----------------------------------------
-            // SUCCESS MESSAGE
-            // ----------------------------------------
 
             showStatus(
                 "♡ Added to cart successfully!",
