@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Checkout | Aetheris Star Atelier
+    </title>
+
+
+    <style>
+
+        /* ==================================================
+           AETHERIS STAR ATELIER
+           CHECKOUT PAGE
+           
+           BRAND COLORS
+           Purple       #8050B0
+           Pink         #F070B0
+           Hot Pink     #F06090
+           Light Purple #E0A0F0
+           Light Pink   #F080C0
+           Dark         #321B3D
+           White        #FFFFFF
+           ================================================== */
+
+
+        :root {
+
+            --purple: #8050B0;
+
+            --pink: #F070B0;
+
+            --hot-pink: #F06090;
+
+            --light-purple: #E0A0F0;
+
+            --light-pink: #F080C0;
+
+            --dark: #321B3D;
+
+            --white: #FFFFFF;
+
+            --soft-purple: #F5E9FA;
+
+            --soft-pink: #FFEAF4;
+
+            --soft-bg: #FFF8FC;
+
+        }
+
+
+        /* ==================================================
+           RESET
+           ================================================== */
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            color: var(--dark);
+
+            font-family:
+                "Trebuchet MS",
+                "Arial Rounded MT Bold",
+                "Segoe UI",
+                sans-serif;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            line-height: 1.6;
+
+            background:
+
+                radial-gradient(
+                    circle at 8% 8%,
+                    rgba(224, 160, 240, 0.55),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 92% 15%,
+                    rgba(240, 112, 176, 0.45),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(240, 128, 192, 0.28),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #F8ECFC 0%,
+                    #FFF1F8 50%,
+                    #F1E6FB 100%
+                );
+
+            background-attachment: fixed;
+
+        }
+
+
+        /* ==================================================
+           DECORATIVE BACKGROUND
+           ================================================== */
+
+        body::before {
+
+            content:
+                "✦  ♡  ✧  ✦  ♡  ✧  ✦  ♡";
+
+            position: fixed;
+
+            top: 14px;
+
+            left: 0;
+
+            width: 100%;
+
+            text-align: center;
+
+            color:
+                rgba(128, 80, 176, 0.28);
+
+            font-size: 15px;
+
+            letter-spacing: 9px;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+
+        body::after {
+
+            content: "♡";
+
+            position: fixed;
+
+            right: 4%;
+
+            bottom: 2%;
+
+            color:
+                rgba(240, 112, 176, 0.10);
+
+            font-size: 150px;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+
+        /* ==================================================
+           HEADER
+           ================================================== */
+
+        header {
+
+            position: relative;
+
+            z-index: 1;
+
+            padding:
+                55px 20px 35px;
+
+            text-align: center;
+
+        }
+
+
+        header h1 {
+
+            display: inline-block;
+
+            margin: 0;
+
+            padding:
+                12px 25px;
+
+            color: var(--white);
+
+            background:
+                var(--purple);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius: 22px;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                clamp(
+                    25px,
+                    5vw,
+                    40px
+                );
+
+            font-weight: 900;
+
+            letter-spacing: 0.5px;
+
+            box-shadow:
+                6px 6px 0 var(--dark);
+
+        }
+
+
+        header p {
+
+            margin:
+                18px 0 0;
+
+            color: var(--purple);
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        /* ==================================================
+           MAIN
+           ================================================== */
+
+        main {
+
+            position: relative;
+
+            z-index: 1;
+
+            width:
+                min(
+                    92%,
+                    820px
+                );
+
+            margin:
+                0 auto 70px;
+
+        }
+
+
+        /* ==================================================
+           SECTION CARDS
+           ================================================== */
+
+        .checkout-section {
+
+            position: relative;
+
+            margin-bottom: 25px;
+
+            padding: 28px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.95
+                );
+
+            border:
+                3px solid var(--dark);
+
+            border-radius: 25px;
+
+            box-shadow:
+                7px 7px 0 var(--purple);
+
+        }
+
+
+        .checkout-section::before {
+
+            content: "♡";
+
+            position: absolute;
+
+            top: 12px;
+
+            right: 17px;
+
+            color: var(--pink);
+
+            font-size: 20px;
+
+        }
+
+
+        /* ==================================================
+           SECTION HEADINGS
+           ================================================== */
+
+        .checkout-section h2 {
+
+            margin:
+                0 0 20px;
+
+            color: var(--purple);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 24px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.2px;
+
+        }
+
+
+        .checkout-section h3 {
+
+            margin-top: 15px;
+
+            color: var(--hot-pink);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 22px;
+
+            font-weight: 900;
+
+        }
+
+
+        .checkout-section p {
+
+            color: var(--dark);
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* ==================================================
+           LABELS
+           ================================================== */
+
+        label {
+
+            display: block;
+
+            margin:
+                17px 0 7px;
+
+            color: var(--purple);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 900;
+
+        }
+
+
+        /* ==================================================
+           TEXT INPUTS
+           ================================================== */
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+
+            width: 100%;
+
+            min-height: 49px;
+
+            padding:
+                11px 14px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius: 14px;
+
+            background: var(--white);
+
+            color: var(--dark);
+
+            font-family:
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            outline: none;
+
+            transition:
+                border-color 0.15s ease,
+                box-shadow 0.15s ease;
+
+        }
+
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus {
+
+            border-color:
+                var(--purple);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    224,
+                    160,
+                    240,
+                    0.35
+                );
+
+        }
+
+
+        input::placeholder,
+        textarea::placeholder {
+
+            color:
+                rgba(
+                    50,
+                    27,
+                    61,
+                    0.45
+                );
+
+        }
+
+
+        /* ==================================================
+           TEXTAREA
+           ================================================== */
+
+        textarea {
+
+            display: block;
+
+            width: 100%;
+
+            min-height: 120px;
+
+            padding:
+                12px 14px;
+
+            resize: vertical;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius: 15px;
+
+            background: var(--white);
+
+            color: var(--dark);
+
+            font-family:
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            outline: none;
+
+        }
+
+
+        textarea:focus {
+
+            border-color:
+                var(--purple);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    224,
+                    160,
+                    240,
+                    0.35
+                );
+
+        }
+
+
+        /* ==================================================
+           SELECT
+           ================================================== */
+
+        select {
+
+            width: 100%;
+
+            min-height: 50px;
+
+            padding:
+                11px 14px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius: 14px;
+
+            background:
+                var(--white);
+
+            color: var(--dark);
+
+            font-family:
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            outline: none;
+
+        }
+
+
+        select:focus {
+
+            border-color:
+                var(--purple);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    224,
+                    160,
+                    240,
+                    0.35
+                );
+
+        }
+
+
+        /* ==================================================
+           SHIPPING PRICE
+           ================================================== */
+
+        #shipping-price {
+
+            margin-top: 16px;
+
+            padding:
+                13px 16px;
+
+            background:
+                var(--soft-purple);
+
+            border:
+                2px solid var(--purple);
+
+            border-radius: 15px;
+
+            color: var(--purple);
+
+            font-weight: 900;
+
+        }
+
+
+        /* ==================================================
+           ORDER ITEMS
+           ================================================== */
+
+        #checkout-items {
+
+            margin:
+                10px 0 18px;
+
+            padding: 18px;
+
+            background:
+                var(--soft-purple);
+
+            border:
+                2px solid var(--purple);
+
+            border-radius: 18px;
+
+        }
+
+
+        #checkout-items p,
+        #checkout-items div {
+
+            margin:
+                7px 0;
+
+        }
+
+
+        /* ==================================================
+           DIVIDERS
+           ================================================== */
+
+        hr {
+
+            height: 3px;
+
+            margin:
+                22px 0;
+
+            border: 0;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    var(--light-purple),
+                    var(--pink),
+                    var(--hot-pink),
+                    var(--light-purple)
+                );
+
+            border-radius: 99px;
+
+        }
+
+
+        /* ==================================================
+           TOTAL
+           ================================================== */
+
+        #checkout-total {
+
+            color:
+                var(--purple);
+
+            font-size:
+                28px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        /* ==================================================
+           PAYMENT RADIO OPTIONS
+           ================================================== */
+
+        .checkout-section label:has(
+            input[type="radio"]
+        ) {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin:
+                10px 0;
+
+            padding:
+                14px 16px;
+
+            background:
+                var(--soft-pink);
+
+            border:
+                2px solid var(--dark);
+
+            border-radius:
+                15px;
+
+            color:
+                var(--dark);
+
+            cursor:
+                pointer;
+
+            transition:
+                background 0.15s ease,
+                transform 0.15s ease;
+
+        }
+
+
+        .checkout-section label:has(
+            input[type="radio"]
+        ):hover {
+
+            background:
+                var(--light-pink);
+
+            transform:
+                translateX(2px);
+
+        }
+
+
+        input[type="radio"] {
+
+            width: 20px;
+
+            height: 20px;
+
+            margin: 0;
+
+            accent-color:
+                var(--purple);
+
+            cursor: pointer;
+
+        }
+
+
+        /* ==================================================
+           PLACE ORDER BUTTON
+           ================================================== */
+
+        #place-order {
+
+            position: relative;
+
+            z-index: 1;
+
+            display: block;
+
+            width: 100%;
+
+            min-height: 60px;
+
+            margin:
+                30px 0 18px;
+
+            padding:
+                14px 20px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius: 19px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--pink)
+                );
+
+            color:
+                var(--white);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size: 16px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.4px;
+
+            cursor: pointer;
+
+            box-shadow:
+                6px 6px 0 var(--dark);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+
+        }
+
+
+        #place-order:hover {
+
+            transform:
+                translate(
+                    2px,
+                    2px
+                );
+
+            box-shadow:
+                4px 4px 0 var(--dark);
+
+        }
+
+
+        #place-order:active {
+
+            transform:
+                translate(
+                    6px,
+                    6px
+                );
+
+            box-shadow:
+                0 0 0 var(--dark);
+
+        }
+
+
+        /* ==================================================
+           BACK TO CART
+           ================================================== */
+
+        main > a {
+
+            position: relative;
+
+            z-index: 1;
+
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding:
+                9px 15px;
+
+            color:
+                var(--purple);
+
+            background:
+                var(--white);
+
+            border:
+                2px solid var(--purple);
+
+            border-radius:
+                13px;
+
+            text-decoration:
+                none;
+
+            font-size:
+                13px;
+
+            font-weight:
+                900;
+
+            box-shadow:
+                3px 3px 0 var(--purple);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+
+        }
+
+
+        main > a:hover {
+
+            color:
+                var(--white);
+
+            background:
+                var(--purple);
+
+            transform:
+                translate(
+                    1px,
+                    1px
+                );
+
+            box-shadow:
+                2px 2px 0 var(--purple);
+
+        }
+
+
+        /* ==================================================
+           MOBILE
+           ================================================== */
+
+        @media (max-width: 700px) {
+
+            header {
+
+                padding:
+                    45px 16px 30px;
+
+            }
+
+
+            header h1 {
+
+                padding:
+                    10px 18px;
+
+                font-size:
+                    27px;
+
+                box-shadow:
+                    5px 5px 0 var(--dark);
+
+            }
+
+
+            header p {
+
+                font-size:
+                    12px;
+
+                letter-spacing:
+                    1.5px;
+
+            }
+
+
+            main {
+
+                width:
+                    93%;
+
+            }
+
+
+            .checkout-section {
+
+                padding:
+                    22px 18px;
+
+                border-radius:
+                    21px;
+
+                box-shadow:
+                    5px 5px 0 var(--purple);
+
+            }
+
+
+            .checkout-section h2 {
+
+                font-size:
+                    21px;
+
+            }
+
+
+            #checkout-total {
+
+                font-size:
+                    24px;
+
+            }
+
+
+            #place-order {
+
+                min-height:
+                    56px;
+
+                font-size:
+                    14px;
+
+            }
+
+        }
+
+
+        @media (max-width: 420px) {
+
+            header h1 {
+
+                font-size:
+                    23px;
+
+            }
+
+
+            .checkout-section {
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            .checkout-section h2 {
+
+                font-size:
+                    20px;
+
+            }
+
+
+            .checkout-section label:has(
+                input[type="radio"]
+            ) {
+
+                padding:
+                    12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ======================================== -->
+    <!-- HEADER -->
+    <!-- ======================================== -->
+
+    <header>
+
+        <h1>
+            ♡ Aetheris Star Atelier
+        </h1>
+
+        <p>
+            Checkout
+        </p>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- ======================================== -->
+        <!-- CUSTOMER INFORMATION -->
+        <!-- ======================================== -->
+
+        <section class="checkout-section">
+
+            <h2>
+                ♡ Your Information
+            </h2>
+
+
+            <label for="customer-name">
+                Name
+            </label>
+
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Your full name"
+                required
+            >
+
+
+            <label for="customer-email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="customer-email"
+                placeholder="your@email.com"
+                required
+            >
+
+
+            <label for="customer-phone">
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="+60..."
+                required
+            >
+
+        </section>
+
+
+
+        <!-- ======================================== -->
+        <!-- SHIPPING ADDRESS -->
+        <!-- ======================================== -->
+
+        <section class="checkout-section">
+
+            <h2>
+                ♡ Shipping Address
+            </h2>
+
+
+            <label for="address">
+                Address
+            </label>
+
+            <textarea
+                id="address"
+                placeholder="Street address"
+                required
+            ></textarea>
+
+
+            <label for="city">
+                City
+            </label>
+
+            <input
+                type="text"
+                id="city"
+                placeholder="City"
+                required
+            >
+
+
+            <label for="state">
+                State / Province
+            </label>
+
+            <input
+                type="text"
+                id="state"
+                placeholder="State / Province"
+                required
+            >
+
+
+            <label for="postcode">
+                Postal Code
+            </label>
+
+            <input
+                type="text"
+                id="postcode"
+                placeholder="Postal code"
+                required
+            >
+
+
+            <!-- ======================================== -->
+            <!-- COUNTRY -->
+            <!-- ======================================== -->
+
+            <label for="country">
+                Country
+            </label>
+
+            <select
+                id="country"
+                required
+            >
+
+                <option value="">
+                    Choose your country
+                </option>
+
+                <option value="Malaysia">
+                    Malaysia
+                </option>
+
+                <option value="Singapore">
+                    Singapore
+                </option>
+
+                <option value="Indonesia">
+                    Indonesia
+                </option>
+
+                <option value="Thailand">
+                    Thailand
+                </option>
+
+                <option value="Philippines">
+                    Philippines
+                </option>
+
+                <option value="Vietnam">
+                    Vietnam
+                </option>
+
+                <option value="Brunei">
+                    Brunei
+                </option>
+
+                <option value="Cambodia">
+                    Cambodia
+                </option>
+
+                <option value="Laos">
+                    Laos
+                </option>
+
+                <option value="Myanmar">
+                    Myanmar
+                </option>
+
+                <option value="China">
+                    China
+                </option>
+
+                <option value="Hong Kong">
+                    Hong Kong
+                </option>
+
+                <option value="Taiwan">
+                    Taiwan
+                </option>
+
+                <option value="Japan">
+                    Japan
+                </option>
+
+                <option value="South Korea">
+                    South Korea
+                </option>
+
+                <option value="India">
+                    India
+                </option>
+
+                <option value="Australia">
+                    Australia
+                </option>
+
+                <option value="New Zealand">
+                    New Zealand
+                </option>
+
+                <option value="United States">
+                    United States
+                </option>
+
+                <option value="Canada">
+                    Canada
+                </option>
+
+                <option value="United Kingdom">
+                    United Kingdom
+                </option>
+
+                <option value="France">
+                    France
+                </option>
+
+                <option value="Germany">
+                    Germany
+                </option>
+
+                <option value="Italy">
+                    Italy
+                </option>
+
+                <option value="Spain">
+                    Spain
+                </option>
+
+                <option value="Netherlands">
+                    Netherlands
+                </option>
+
+                <option value="Belgium">
+                    Belgium
+                </option>
+
+                <option value="Switzerland">
+                    Switzerland
+                </option>
+
+                <option value="Sweden">
+                    Sweden
+                </option>
+
+                <option value="Norway">
+                    Norway
+                </option>
+
+                <option value="Denmark">
+                    Denmark
+                </option>
+
+                <option value="Finland">
+                    Finland
+                </option>
+
+                <option value="Ireland">
+                    Ireland
+                </option>
+
+                <option value="Portugal">
+                    Portugal
+                </option>
+
+                <option value="Austria">
+                    Austria
+                </option>
+
+                <option value="Poland">
+                    Poland
+                </option>
+
+                <option value="Other">
+                    Other Country
+                </option>
+
+            </select>
+
+        </section>
+
+
+
+        <!-- ======================================== -->
+        <!-- SHIPPING METHOD -->
+        <!-- ======================================== -->
+
+        <section class="checkout-section">
+
+            <h2>
+                ♡ Shipping Method
+            </h2>
+
+
+            <label for="shipping-method">
+                Shipping
+            </label>
+
+
+            <select
+                id="shipping-method"
+            >
+
+                <option value="">
+                    Choose shipping method
+                </option>
+
+                <option value="standard">
+                    Standard Shipping
+                </option>
+
+                <option value="express">
+                    Express Shipping
+                </option>
+
+            </select>
+
+
+            <div id="shipping-price">
+
+                Shipping:
+                RM 0.00
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================== -->
+        <!-- ORDER SUMMARY -->
+        <!-- ======================================== -->
+
+        <section class="checkout-section">
+
+            <h2>
+                ♡ Your Order
+            </h2>
+
+
+            <div id="checkout-items">
+            </div>
+
+
+            <hr>
+
+
+            <p>
+
+                Subtotal:
+                RM
+
+                <span id="checkout-subtotal">
+                    0.00
+                </span>
+
+            </p>
+
+
+            <p>
+
+                Shipping:
+                RM
+
+                <span id="checkout-shipping">
+                    0.00
+                </span>
+
+            </p>
+
+
+            <hr>
+
+
+            <h3>
+
+                Total:
+                RM
+
+                <span id="checkout-total">
+                    0.00
+                </span>
+
+            </h3>
+
+        </section>
+
+
+
+        <!-- ======================================== -->
+        <!-- PAYMENT METHOD -->
+        <!-- ======================================== -->
+
+        <section class="checkout-section">
+
+            <h2>
+                ♡ Payment Method
+            </h2>
+
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="paypal"
+                >
+
+                PayPal
+
+            </label>
+
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="tng"
+                >
+
+                Touch 'n Go
+
+            </label>
+
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="bank"
+                >
+
+                Bank Transfer
+
+            </label>
+
+        </section>
+
+
+
+        <!-- ======================================== -->
+        <!-- PLACE ORDER -->
+        <!-- ======================================== -->
+
+        <button
+            id="place-order"
+            type="button"
+        >
+
+            ✦ Continue to Payment ✦
+
+        </button>
+
+
+        <a href="cart.html">
+
+            ← Back to Cart
+
+        </a>
+
+
+    </main>
+
+
+
+    <!-- ======================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ======================================== -->
+
+    <script src="products.js"></script>
+
+    <script src="cart.js"></script>
+
+    <script src="shipping.js"></script>
+
+    <script src="checkout.js"></script>
+
+
+</body>
+
+</html>

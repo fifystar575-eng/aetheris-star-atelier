@@ -1,0 +1,828 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Aetheris Star Atelier | Cart</title>
+
+
+    <!-- ========================================
+         AETHERIS STAR ATELIER FONTS
+    ======================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Shrikhand&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* ========================================
+           GLOBAL
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                "Baloo 2",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+
+            color: #56346f;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #d982ee 0%,
+                    #ee70c5 45%,
+                    #fa6891 100%
+                );
+
+            background-attachment: fixed;
+
+        }
+
+
+        /* ========================================
+           DECORATIVE BACKGROUND
+        ======================================== */
+
+        body::before {
+
+            content: "✦";
+
+            position: fixed;
+
+            top: 35px;
+
+            left: 25px;
+
+            font-size: 80px;
+
+            color: rgba(255,255,255,0.9);
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+
+        body::after {
+
+            content: "✦";
+
+            position: fixed;
+
+            right: 35px;
+
+            bottom: 80px;
+
+            font-size: 90px;
+
+            color: rgba(255,255,255,0.75);
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+
+        /* ========================================
+           HEADER
+        ======================================== */
+
+        header {
+
+            position: relative;
+
+            z-index: 1;
+
+            text-align: center;
+
+            padding:
+                55px
+                20px
+                35px;
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+            font-family:
+                "Shrikhand",
+                Georgia,
+                serif;
+
+            font-size:
+                clamp(
+                    38px,
+                    6vw,
+                    68px
+                );
+
+            line-height: 1;
+
+            color: #8050b5;
+
+            text-shadow:
+                3px 3px 0 #f5b3e9,
+                5px 5px 0 rgba(70,35,90,0.15);
+
+        }
+
+
+        header p {
+
+            margin:
+                15px
+                0
+                0;
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #ffffff;
+
+            text-shadow:
+                1px 2px 0 rgba(90,45,110,0.2);
+
+        }
+
+
+        /* ========================================
+           MAIN
+        ======================================== */
+
+        main {
+
+            position: relative;
+
+            z-index: 1;
+
+            width: 100%;
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            padding:
+                10px
+                20px
+                80px;
+
+        }
+
+
+        /* ========================================
+           CART ITEMS
+        ======================================== */
+
+        #cart-items {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+
+            width: 100%;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        /*
+           This styles each cart item generated
+           by cart.js without changing its HTML.
+        */
+
+        #cart-items > * {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.94
+                );
+
+            border:
+                3px solid
+                #56346f;
+
+            border-radius: 25px;
+
+            padding: 20px;
+
+            box-shadow:
+                7px 8px 0
+                rgba(
+                    86,
+                    52,
+                    111,
+                    0.18
+                );
+
+        }
+
+
+        #cart-items img {
+
+            max-width: 150px;
+
+            border-radius: 18px;
+
+            object-fit: cover;
+
+        }
+
+
+        #cart-items h3,
+        #cart-items h4 {
+
+            margin-top: 0;
+
+            color: #70459a;
+
+            font-weight: 800;
+
+        }
+
+
+        #cart-items p {
+
+            color: #684878;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+        }
+
+
+        #cart-items button {
+
+            border: 2px solid #56346f;
+
+            border-radius: 14px;
+
+            padding:
+                8px
+                14px;
+
+            background: #e9b2f0;
+
+            color: #56346f;
+
+            font-family:
+                "Baloo 2",
+                sans-serif;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s;
+
+        }
+
+
+        #cart-items button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                3px 4px 0
+                rgba(
+                    86,
+                    52,
+                    111,
+                    0.2
+                );
+
+        }
+
+
+        /* ========================================
+           ORDER SUMMARY
+        ======================================== */
+
+        .cart-summary {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            margin:
+                35px
+                auto
+                0;
+
+            padding:
+                30px
+                32px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.94
+                );
+
+            border:
+                4px solid
+                #56346f;
+
+            border-radius: 30px;
+
+            box-shadow:
+                8px 9px 0
+                rgba(
+                    86,
+                    52,
+                    111,
+                    0.2
+                );
+
+        }
+
+
+        .cart-summary h2 {
+
+            margin:
+                0
+                0
+                20px;
+
+            text-align: center;
+
+            font-family:
+                "Shrikhand",
+                Georgia,
+                serif;
+
+            font-size: 30px;
+
+            color: #8050b5;
+
+        }
+
+
+        .cart-summary p {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin:
+                0
+                0
+                25px;
+
+            padding:
+                15px
+                18px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f5d1f4,
+                    #e8c4f4
+                );
+
+            color: #5d3d73;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+        }
+
+
+        .cart-summary strong {
+
+            color: #7c45a2;
+
+            font-size: 21px;
+
+        }
+
+
+        /* ========================================
+           CHECKOUT BUTTON
+        ======================================== */
+
+        #checkout-button {
+
+            display: block;
+
+            width: 100%;
+
+            padding:
+                16px
+                22px;
+
+            border:
+                3px solid
+                #56346f;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #c983e8,
+                    #ee76bd,
+                    #f76d91
+                );
+
+            color: #ffffff;
+
+            font-family:
+                "Baloo 2",
+                sans-serif;
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.3px;
+
+            cursor: pointer;
+
+            box-shadow:
+                5px 6px 0
+                rgba(
+                    86,
+                    52,
+                    111,
+                    0.25
+                );
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s;
+
+        }
+
+
+        #checkout-button:hover {
+
+            transform:
+                translate(
+                    2px,
+                    2px
+                );
+
+            box-shadow:
+                3px 4px 0
+                rgba(
+                    86,
+                    52,
+                    111,
+                    0.25
+                );
+
+        }
+
+
+        #checkout-button:active {
+
+            transform:
+                translate(
+                    5px,
+                    6px
+                );
+
+            box-shadow: none;
+
+        }
+
+
+        /* ========================================
+           EMPTY CART
+        ======================================== */
+
+        #cart-items:empty::before {
+
+            content:
+                "♡ Your cart is empty ♡";
+
+            display: block;
+
+            width: 100%;
+
+            padding:
+                55px
+                20px;
+
+            text-align: center;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.94
+                );
+
+            border:
+                4px solid
+                #56346f;
+
+            border-radius: 30px;
+
+            box-shadow:
+                7px 8px 0
+                rgba(
+                    86,
+                    52,
+                    111,
+                    0.18
+                );
+
+            color: #8050b5;
+
+            font-family:
+                "Shrikhand",
+                Georgia,
+                serif;
+
+            font-size: 28px;
+
+        }
+
+
+        /* ========================================
+           MOBILE
+        ======================================== */
+
+        @media (max-width: 700px) {
+
+            header {
+
+                padding:
+                    40px
+                    15px
+                    25px;
+
+            }
+
+
+            header h1 {
+
+                font-size: 40px;
+
+            }
+
+
+            header p {
+
+                font-size: 18px;
+
+            }
+
+
+            main {
+
+                padding:
+                    10px
+                    14px
+                    60px;
+
+            }
+
+
+            .cart-summary {
+
+                padding:
+                    24px
+                    20px;
+
+                border-radius: 25px;
+
+            }
+
+
+            .cart-summary h2 {
+
+                font-size: 26px;
+
+            }
+
+
+            .cart-summary p {
+
+                font-size: 16px;
+
+            }
+
+
+            #checkout-button {
+
+                font-size: 17px;
+
+                padding:
+                    15px
+                    16px;
+
+            }
+
+
+            #cart-items img {
+
+                max-width: 110px;
+
+            }
+
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+
+    <header>
+
+        <h1>
+            ♡ Aetheris Star Atelier
+        </h1>
+
+        <p>
+            Your Shopping Cart ✦
+        </p>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ============================= -->
+        <!-- CART ITEMS -->
+        <!-- ============================= -->
+
+        <section id="cart-items">
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- ORDER SUMMARY -->
+        <!-- ============================= -->
+
+        <section class="cart-summary">
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <p>
+
+                <span>
+                    Subtotal:
+                </span>
+
+                <strong>
+
+                    RM
+
+                    <span id="cart-total">
+                        0.00
+                    </span>
+
+                </strong>
+
+            </p>
+
+
+            <!-- CHECKOUT BUTTON -->
+
+            <button
+                id="checkout-button"
+                type="button"
+                onclick="goToCheckout()"
+            >
+
+                ✦ Proceed to Checkout ✦
+
+            </button>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ========================================
+         PRODUCT DATA
+         FUNCTIONALITY UNCHANGED
+    ======================================== -->
+
+    <script src="products.js"></script>
+
+
+    <!-- ========================================
+         CART SYSTEM
+         FUNCTIONALITY UNCHANGED
+    ======================================== -->
+
+    <script src="cart.js"></script>
+
+
+    <!-- ========================================
+         CHECKOUT BUTTON
+         FUNCTIONALITY UNCHANGED
+    ======================================== -->
+
+    <script>
+
+        function goToCheckout() {
+
+            // Check whether the cart has anything inside
+
+            const savedCart =
+                JSON.parse(
+                    localStorage.getItem("aetherisCart")
+                ) || [];
+
+
+            if (savedCart.length === 0) {
+
+                alert(
+                    "Your cart is empty ♡"
+                );
+
+                return;
+
+            }
+
+
+            // Go to checkout
+
+            window.location.href =
+                "checkout.html";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
+```

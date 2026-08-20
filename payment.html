@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Payment | Aetheris Star Atelier
+    </title>
+
+
+    <style>
+
+        /* ==================================================
+           AETHERIS STAR ATELIER
+           PAYMENT PAGE
+           
+           BRAND PALETTE
+           Purple       #8050B0
+           Pink         #F070B0
+           Hot Pink     #F06090
+           Light Purple #E0A0F0
+           Light Pink   #F080C0
+           Dark Outline #321B3D
+           White        #FFFFFF
+           ================================================== */
+
+
+        :root {
+
+            --purple:
+                #8050B0;
+
+            --pink:
+                #F070B0;
+
+            --hot-pink:
+                #F06090;
+
+            --light-purple:
+                #E0A0F0;
+
+            --light-pink:
+                #F080C0;
+
+            --dark:
+                #321B3D;
+
+            --white:
+                #FFFFFF;
+
+            --soft-white:
+                #FFF8FD;
+
+            --soft-purple:
+                #F3E4FA;
+
+            --soft-pink:
+                #FFE4F1;
+        }
+
+
+        /* ==================================================
+           RESET
+           ================================================== */
+
+        * {
+
+            box-sizing:
+                border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior:
+                smooth;
+
+        }
+
+
+        body {
+
+            margin:
+                0;
+
+            min-height:
+                100vh;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Trebuchet MS",
+                "Arial Rounded MT Bold",
+                "Segoe UI",
+                sans-serif;
+
+            font-weight:
+                600;
+
+            line-height:
+                1.6;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(224,160,240,0.55),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(240,112,176,0.42),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(240,128,192,0.35),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #F8E9FC,
+                    #FFF1F8,
+                    #F0E3FB
+                );
+
+            background-attachment:
+                fixed;
+
+        }
+
+
+        /* ==================================================
+           DECORATIVE BACKGROUND
+           ================================================== */
+
+        body::before {
+
+            content:
+                "✦  ♡  ✧  ✦  ♡  ✧  ✦  ♡";
+
+            position:
+                fixed;
+
+            top:
+                14px;
+
+            left:
+                0;
+
+            width:
+                100%;
+
+            text-align:
+                center;
+
+            color:
+                rgba(128,80,176,0.28);
+
+            font-size:
+                15px;
+
+            letter-spacing:
+                9px;
+
+            pointer-events:
+                none;
+
+            z-index:
+                0;
+
+        }
+
+
+        body::after {
+
+            content:
+                "♡";
+
+            position:
+                fixed;
+
+            right:
+                5%;
+
+            bottom:
+                2%;
+
+            color:
+                rgba(240,112,176,0.12);
+
+            font-size:
+                150px;
+
+            pointer-events:
+                none;
+
+            z-index:
+                0;
+
+        }
+
+
+        /* ==================================================
+           HEADER
+           ================================================== */
+
+        header {
+
+            position:
+                relative;
+
+            z-index:
+                1;
+
+            padding:
+                55px 20px 35px;
+
+            text-align:
+                center;
+
+        }
+
+
+        header h1 {
+
+            display:
+                inline-block;
+
+            margin:
+                0;
+
+            color:
+                var(--white);
+
+            background:
+                var(--purple);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                22px;
+
+            padding:
+                12px 25px;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                clamp(
+                    25px,
+                    5vw,
+                    40px
+                );
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                0.5px;
+
+            box-shadow:
+                6px 6px 0 var(--dark);
+
+        }
+
+
+        header p {
+
+            margin:
+                18px 0 0;
+
+            color:
+                var(--purple);
+
+            font-size:
+                15px;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                2px;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        /* ==================================================
+           MAIN
+           ================================================== */
+
+        main {
+
+            position:
+                relative;
+
+            z-index:
+                1;
+
+            width:
+                min(
+                    92%,
+                    820px
+                );
+
+            margin:
+                0 auto 70px;
+
+        }
+
+
+        /* ==================================================
+           MAIN CARD
+           ================================================== */
+
+        .checkout-section {
+
+            position:
+                relative;
+
+            margin-bottom:
+                25px;
+
+            padding:
+                28px;
+
+            background:
+                rgba(255,255,255,0.94);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                25px;
+
+            box-shadow:
+                7px 7px 0 var(--purple);
+
+        }
+
+
+        .checkout-section::before {
+
+            content:
+                "♡";
+
+            position:
+                absolute;
+
+            top:
+                12px;
+
+            right:
+                17px;
+
+            color:
+                var(--pink);
+
+            font-size:
+                20px;
+
+        }
+
+
+        /* ==================================================
+           HEADINGS
+           ================================================== */
+
+        .checkout-section h2 {
+
+            margin:
+                0 0 18px;
+
+            color:
+                var(--purple);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                24px;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                0.2px;
+
+        }
+
+
+        .checkout-section h3 {
+
+            color:
+                var(--hot-pink);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-weight:
+                900;
+
+        }
+
+
+        .checkout-section p {
+
+            color:
+                var(--dark);
+
+            font-size:
+                14px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        /* ==================================================
+           ORDER SUMMARY
+           ================================================== */
+
+        #payment-items {
+
+            margin:
+                18px 0;
+
+            padding:
+                18px;
+
+            background:
+                var(--soft-purple);
+
+            border:
+                2px solid var(--purple);
+
+            border-radius:
+                18px;
+
+        }
+
+
+        #payment-items p,
+        #payment-items div {
+
+            margin:
+                7px 0;
+
+        }
+
+
+        #payment-order-id {
+
+            color:
+                var(--hot-pink);
+
+            font-weight:
+                900;
+
+            word-break:
+                break-word;
+
+        }
+
+
+        #payment-total {
+
+            color:
+                var(--purple);
+
+            font-size:
+                27px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        hr {
+
+            height:
+                3px;
+
+            margin:
+                22px 0;
+
+            border:
+                0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--light-purple),
+                    var(--pink),
+                    var(--hot-pink),
+                    var(--light-purple)
+                );
+
+            border-radius:
+                99px;
+
+        }
+
+
+        /* ==================================================
+           PAYMENT METHOD BUTTONS
+           ================================================== */
+
+        .payment-method-buttons {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:
+                14px;
+
+            margin-top:
+                20px;
+
+        }
+
+
+        .payment-method-buttons button {
+
+            min-height:
+                62px;
+
+            padding:
+                12px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                18px;
+
+            background:
+                var(--pink);
+
+            color:
+                var(--white);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                14px;
+
+            font-weight:
+                900;
+
+            cursor:
+                pointer;
+
+            box-shadow:
+                4px 4px 0 var(--dark);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+
+        }
+
+
+        .payment-method-buttons button:nth-child(2) {
+
+            background:
+                var(--purple);
+
+        }
+
+
+        .payment-method-buttons button:nth-child(3) {
+
+            background:
+                var(--hot-pink);
+
+        }
+
+
+        .payment-method-buttons button:hover {
+
+            transform:
+                translate(
+                    2px,
+                    2px
+                );
+
+            box-shadow:
+                2px 2px 0 var(--dark);
+
+        }
+
+
+        .payment-method-buttons button:active {
+
+            transform:
+                translate(
+                    4px,
+                    4px
+                );
+
+            box-shadow:
+                0 0 0 var(--dark);
+
+        }
+
+
+        /* ==================================================
+           PAYMENT SECTIONS
+           ================================================== */
+
+        .payment-section {
+
+            animation:
+                paymentFade 0.3s ease;
+
+        }
+
+
+        @keyframes paymentFade {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(8px);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* ==================================================
+           PAYPAL
+           ================================================== */
+
+        #paypal-button {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            width:
+                100%;
+
+            min-height:
+                56px;
+
+            margin:
+                18px 0;
+
+            padding:
+                14px 20px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                18px;
+
+            background:
+                var(--purple);
+
+            color:
+                var(--white);
+
+            text-decoration:
+                none;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                15px;
+
+            font-weight:
+                900;
+
+            box-shadow:
+                5px 5px 0 var(--dark);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+
+        }
+
+
+        #paypal-button:hover {
+
+            transform:
+                translate(
+                    2px,
+                    2px
+                );
+
+            box-shadow:
+                3px 3px 0 var(--dark);
+
+        }
+
+
+        /* ==================================================
+           TNG QR
+           ================================================== */
+
+        #tng-section img {
+
+            display:
+                block;
+
+            width:
+                min(
+                    300px,
+                    85%
+                );
+
+            margin:
+                25px auto;
+
+            padding:
+                12px;
+
+            background:
+                var(--white);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                20px;
+
+            box-shadow:
+                6px 6px 0 var(--purple);
+
+        }
+
+
+        /* ==================================================
+           BANK DETAILS
+           ================================================== */
+
+        .bank-details {
+
+            margin:
+                20px 0;
+
+            padding:
+                20px;
+
+            background:
+                var(--soft-pink);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                19px;
+
+            box-shadow:
+                4px 4px 0 var(--hot-pink);
+
+        }
+
+
+        .bank-details p {
+
+            margin:
+                8px 0;
+
+        }
+
+
+        .bank-details strong {
+
+            color:
+                var(--purple);
+
+        }
+
+
+        /* ==================================================
+           FORM LABELS
+           ================================================== */
+
+        label {
+
+            display:
+                block;
+
+            margin:
+                18px 0 7px;
+
+            color:
+                var(--purple);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                14px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        /* ==================================================
+           INPUTS
+           ================================================== */
+
+        input {
+
+            width:
+                100%;
+
+            min-height:
+                49px;
+
+            padding:
+                11px 14px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                14px;
+
+            background:
+                var(--white);
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                14px;
+
+            font-weight:
+                600;
+
+            outline:
+                none;
+
+        }
+
+
+        input:focus {
+
+            border-color:
+                var(--purple);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    224,
+                    160,
+                    240,
+                    0.35
+                );
+
+        }
+
+
+        input[readonly] {
+
+            background:
+                #F8EDFC;
+
+            color:
+                #76517F;
+
+        }
+
+
+        input[type="file"] {
+
+            padding:
+                9px;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        /* ==================================================
+           SUBMIT BUTTON
+           ================================================== */
+
+        #submit-proof {
+
+            width:
+                100%;
+
+            min-height:
+                58px;
+
+            margin-top:
+                22px;
+
+            padding:
+                14px 20px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--pink)
+                );
+
+            color:
+                var(--white);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                15px;
+
+            font-weight:
+                900;
+
+            cursor:
+                pointer;
+
+            box-shadow:
+                5px 5px 0 var(--dark);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+
+        }
+
+
+        #submit-proof:hover {
+
+            transform:
+                translate(
+                    2px,
+                    2px
+                );
+
+            box-shadow:
+                3px 3px 0 var(--dark);
+
+        }
+
+
+        #submit-proof:active {
+
+            transform:
+                translate(
+                    5px,
+                    5px
+                );
+
+            box-shadow:
+                0 0 0 var(--dark);
+
+        }
+
+
+        #proof-message {
+
+            margin-top:
+                15px;
+
+            text-align:
+                center;
+
+            color:
+                var(--hot-pink);
+
+            font-weight:
+                900;
+
+        }
+
+
+        /* ==================================================
+           SUCCESS
+           ================================================== */
+
+        #payment-success {
+
+            text-align:
+                center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--soft-pink),
+                    var(--soft-purple)
+                );
+
+        }
+
+
+        #payment-success h2 {
+
+            color:
+                var(--purple);
+
+        }
+
+
+        #payment-success h3 {
+
+            display:
+                inline-block;
+
+            padding:
+                9px 18px;
+
+            background:
+                var(--hot-pink);
+
+            color:
+                var(--white);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                999px;
+
+            box-shadow:
+                3px 3px 0 var(--dark);
+
+        }
+
+
+        /* ==================================================
+           THANK YOU POPUP
+           ================================================== */
+
+        .thank-you-overlay {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                20px;
+
+            background:
+                rgba(
+                    50,
+                    27,
+                    61,
+                    0.65
+                );
+
+            backdrop-filter:
+                blur(7px);
+
+            -webkit-backdrop-filter:
+                blur(7px);
+
+            z-index:
+                9999;
+
+            opacity:
+                0;
+
+            visibility:
+                hidden;
+
+            pointer-events:
+                none;
+
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+
+        }
+
+
+        .thank-you-overlay.show {
+
+            opacity:
+                1;
+
+            visibility:
+                visible;
+
+            pointer-events:
+                auto;
+
+        }
+
+
+        .thank-you-card {
+
+            width:
+                min(
+                    92%,
+                    440px
+                );
+
+            padding:
+                38px 28px;
+
+            text-align:
+                center;
+
+            background:
+                var(--white);
+
+            border:
+                4px solid var(--dark);
+
+            border-radius:
+                28px;
+
+            box-shadow:
+                8px 8px 0 var(--purple);
+
+            animation:
+                popupIn 0.3s ease;
+
+        }
+
+
+        @keyframes popupIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    scale(0.88);
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+
+        .thank-you-sparkles {
+
+            margin-bottom:
+                10px;
+
+            color:
+                var(--pink);
+
+            font-size:
+                18px;
+
+            letter-spacing:
+                5px;
+
+        }
+
+
+        .thank-you-icon {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            width:
+                75px;
+
+            height:
+                75px;
+
+            margin:
+                0 auto 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink),
+                    var(--light-purple)
+                );
+
+            color:
+                var(--white);
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                50%;
+
+            font-size:
+                32px;
+
+            box-shadow:
+                4px 4px 0 var(--dark);
+
+        }
+
+
+        .thank-you-card h2 {
+
+            margin:
+                0 0 12px;
+
+            color:
+                var(--purple);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                29px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        .thank-you-card p {
+
+            margin:
+                8px 0;
+
+            color:
+                var(--dark);
+
+            font-size:
+                14px;
+
+        }
+
+
+        .thank-you-card .thank-you-small {
+
+            color:
+                #76517F;
+
+            font-size:
+                13px;
+
+        }
+
+
+        #thank-you-close {
+
+            width:
+                100%;
+
+            min-height:
+                50px;
+
+            margin-top:
+                20px;
+
+            border:
+                3px solid var(--dark);
+
+            border-radius:
+                16px;
+
+            background:
+                var(--hot-pink);
+
+            color:
+                var(--white);
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                sans-serif;
+
+            font-size:
+                15px;
+
+            font-weight:
+                900;
+
+            cursor:
+                pointer;
+
+            box-shadow:
+                4px 4px 0 var(--dark);
+
+        }
+
+
+        #thank-you-close:hover {
+
+            transform:
+                translate(
+                    2px,
+                    2px
+                );
+
+            box-shadow:
+                2px 2px 0 var(--dark);
+
+        }
+
+
+        /* ==================================================
+           MOBILE
+           ================================================== */
+
+        @media (max-width: 700px) {
+
+            header {
+
+                padding:
+                    45px 16px 30px;
+
+            }
+
+
+            header h1 {
+
+                font-size:
+                    27px;
+
+                padding:
+                    10px 18px;
+
+                box-shadow:
+                    5px 5px 0 var(--dark);
+
+            }
+
+
+            header p {
+
+                font-size:
+                    12px;
+
+                letter-spacing:
+                    1.5px;
+
+            }
+
+
+            main {
+
+                width:
+                    93%;
+
+            }
+
+
+            .checkout-section {
+
+                padding:
+                    22px 18px;
+
+                border-radius:
+                    21px;
+
+                box-shadow:
+                    5px 5px 0 var(--purple);
+
+            }
+
+
+            .checkout-section h2 {
+
+                font-size:
+                    21px;
+
+            }
+
+
+            .payment-method-buttons {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 420px) {
+
+            header h1 {
+
+                font-size:
+                    23px;
+
+            }
+
+
+            .checkout-section {
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            #payment-total {
+
+                font-size:
+                    23px;
+
+            }
+
+
+            .thank-you-card {
+
+                padding:
+                    32px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>
+        ♡ Aetheris Star Atelier
+    </h1>
+
+    <p>
+        Complete Your Payment
+    </p>
+
+</header>
+
+
+
+<main>
+
+
+    <!-- =========================================
+         ORDER SUMMARY
+         ========================================= -->
+
+    <section class="checkout-section">
+
+        <h2>
+            ♡ Order Summary
+        </h2>
+
+
+        <p>
+
+            Order ID:
+
+            <strong id="payment-order-id">
+                Loading...
+            </strong>
+
+        </p>
+
+
+        <div id="payment-items">
+        </div>
+
+
+        <hr>
+
+
+        <p>
+
+            Subtotal:
+
+            RM
+
+            <span id="payment-subtotal">
+                0.00
+            </span>
+
+        </p>
+
+
+        <p>
+
+            Shipping:
+
+            RM
+
+            <span id="payment-shipping">
+                0.00
+            </span>
+
+        </p>
+
+
+        <p
+            id="payment-adjustment-row"
+            style="display:none;"
+        >
+
+            Payment adjustment:
+
+            RM
+
+            <span id="payment-adjustment">
+                0.00
+            </span>
+
+        </p>
+
+
+        <h3>
+
+            Total:
+
+            RM
+
+            <span id="payment-total">
+                0.00
+            </span>
+
+        </h3>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PAYMENT METHOD
+         ========================================= -->
+
+    <section class="checkout-section">
+
+        <h2>
+            ♡ Choose Payment Method
+        </h2>
+
+
+        <p>
+            Please choose one payment method below.
+        </p>
+
+
+        <div class="payment-method-buttons">
+
+
+            <button
+                type="button"
+                onclick="showPaymentMethod('paypal')"
+            >
+
+                ✦ PayPal ✦
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="showPaymentMethod('tng')"
+            >
+
+                ♡ Touch 'n Go ♡
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="showPaymentMethod('bank')"
+            >
+
+                ♡ Bank Transfer ♡
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PAYPAL
+         ========================================= -->
+
+    <section
+        id="paypal-section"
+        class="checkout-section payment-section"
+        style="display:none;"
+    >
+
+        <h2>
+            ✦ PayPal ✦
+        </h2>
+
+
+        <p>
+            Please complete your payment through PayPal.
+        </p>
+
+
+        <p>
+
+            Amount:
+
+            <strong>
+
+                RM
+
+                <span id="paypal-total">
+                    0.00
+                </span>
+
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Order ID:
+
+            <strong id="paypal-order-id">
+                -
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Please keep your Order ID for your
+            payment reference and receipt.
+
+        </p>
+
+
+        <a
+            id="paypal-button"
+            href="https://paypal.me/missyfify07"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+
+            ✦ Pay with PayPal ✦
+
+        </a>
+
+
+        <p>
+
+            After completing your payment,
+            please return to this page and
+            submit your payment proof below.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================
+         TOUCH 'N GO
+         ========================================= -->
+
+    <section
+        id="tng-section"
+        class="checkout-section payment-section"
+        style="display:none;"
+    >
+
+        <h2>
+            ♡ Touch 'n Go ♡
+        </h2>
+
+
+        <p>
+
+            Please scan the QR code below
+            using the Touch 'n Go app.
+
+        </p>
+
+
+        <img
+            src="images/tng-qr.jpeg"
+            alt="Touch 'n Go Payment QR"
+        >
+
+
+        <p>
+
+            Amount:
+
+            <strong>
+
+                RM
+
+                <span id="tng-total">
+                    0.00
+                </span>
+
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Order ID:
+
+            <strong id="tng-order-id">
+                -
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Please enter your Order ID as the
+            payment reference if available.
+
+        </p>
+
+
+        <p>
+
+            After payment, please keep your
+            receipt and submit it below.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================
+         BANK TRANSFER
+         ========================================= -->
+
+    <section
+        id="bank-section"
+        class="checkout-section payment-section"
+        style="display:none;"
+    >
+
+        <h2>
+            ♡ Bank Transfer ♡
+        </h2>
+
+
+        <p>
+
+            Please transfer the exact order total
+            to the CIMB account below.
+
+        </p>
+
+
+        <div class="bank-details">
+
+
+            <p>
+
+                <strong>
+                    Bank:
+                </strong>
+
+                CIMB Bank Berhad
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Account Name:
+                </strong>
+
+                Nurul Fatimah Binti Nasip
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Account Number:
+                </strong>
+
+                7039006766
+
+            </p>
+
+
+        </div>
+
+
+        <hr>
+
+
+        <p>
+
+            Amount:
+
+            <strong>
+
+                RM
+
+                <span id="bank-total">
+                    0.00
+                </span>
+
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Payment Reference:
+
+            <strong id="bank-order-id">
+                -
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Please use your Order ID as the
+            transfer reference whenever possible.
+
+        </p>
+
+
+        <p>
+
+            After completing the transfer,
+            please keep your bank receipt and
+            submit it below.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PAYMENT PROOF
+         ========================================= -->
+
+    <section
+        id="payment-proof-section"
+        class="checkout-section"
+        style="display:none;"
+    >
+
+        <h2>
+            ♡ Submit Payment Proof ♡
+        </h2>
+
+
+        <p>
+
+            Once you have completed your payment,
+            submit your payment information below.
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                Important:
+            </strong>
+
+            Submitting payment proof does
+            <strong>not</strong>
+            automatically mark your order as paid.
+
+        </p>
+
+
+        <p>
+
+            We will verify the payment first
+            before processing your order.
+
+        </p>
+
+
+
+        <label for="proof-order-id">
+            Order ID
+        </label>
+
+
+        <input
+            type="text"
+            id="proof-order-id"
+            readonly
+        >
+
+
+
+        <label for="proof-email">
+            Email
+        </label>
+
+
+        <input
+            type="email"
+            id="proof-email"
+            readonly
+        >
+
+
+
+        <label for="proof-method">
+            Payment Method
+        </label>
+
+
+        <input
+            type="text"
+            id="proof-method"
+            readonly
+        >
+
+
+
+        <label for="proof-amount">
+            Amount Paid
+        </label>
+
+
+        <input
+            type="number"
+            id="proof-amount"
+            step="0.01"
+            min="0"
+            required
+        >
+
+
+
+        <label for="transaction-reference">
+            Transaction / Reference Number
+        </label>
+
+
+        <input
+            type="text"
+            id="transaction-reference"
+            placeholder="Enter your transaction/reference number"
+            required
+        >
+
+
+
+        <label for="receipt-file">
+            Payment Receipt
+        </label>
+
+
+        <input
+            type="file"
+            id="receipt-file"
+            accept="image/*,.pdf"
+            required
+        >
+
+
+        <button
+            type="button"
+            id="submit-proof"
+        >
+
+            ♡ Submit Payment Proof ♡
+
+        </button>
+
+
+        <p id="proof-message">
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================
+         SUCCESS
+         ========================================= -->
+
+    <section
+        id="payment-success"
+        class="checkout-section"
+        style="display:none;"
+    >
+
+        <h2>
+            ♡ Payment Proof Received ♡
+        </h2>
+
+
+        <p>
+
+            Thank you!
+
+            Your payment proof has been
+            submitted successfully.
+
+        </p>
+
+
+        <p>
+
+            Your payment status is currently:
+
+        </p>
+
+
+        <h3>
+            Verification Required
+        </h3>
+
+
+        <p>
+
+            We will verify your payment before
+            processing your order.
+
+        </p>
+
+
+        <p>
+
+            Please keep your Order ID for
+            future reference.
+
+        </p>
+
+
+        <p>
+
+            ♡ Thank you for supporting
+            Aetheris Star Atelier ♡
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================
+     THANK YOU POPUP
+     ========================================= -->
+
+<div
+    id="thank-you-popup"
+    class="thank-you-overlay"
+>
+
+    <div class="thank-you-card">
+
+
+        <div class="thank-you-sparkles">
+
+            ✦ ˚₊‧ ♡ ‧₊˚ ✦
+
+        </div>
+
+
+        <div class="thank-you-icon">
+
+            ♡
+
+        </div>
+
+
+        <h2>
+
+            Thank You! ♡
+
+        </h2>
+
+
+        <p>
+
+            Your payment proof has been
+            submitted successfully.
+
+        </p>
+
+
+        <p class="thank-you-small">
+
+            We will verify your payment
+            before processing your order.
+
+        </p>
+
+
+        <button
+            type="button"
+            id="thank-you-close"
+        >
+
+            ♡ OK ♡
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     PAYMENT JAVASCRIPT
+     ========================================= -->
+
+<script src="payment.js"></script>
+
+
+</body>
+
+</html>
