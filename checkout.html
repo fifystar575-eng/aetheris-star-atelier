@@ -857,7 +857,7 @@
 
 
         /* ==================================================
-           BACK TO CART
+           BACK TO CART & MENU
            ================================================== */
 
         main > a {
@@ -869,6 +869,8 @@
             display: inline-block;
 
             margin-top: 8px;
+
+            margin-right: 10px;
 
             padding:
                 9px 15px;
@@ -1124,6 +1126,29 @@
                 id="customer-phone"
                 placeholder="+60..."
                 required
+            >
+
+
+            <label for="customer-whatsapp">
+                WhatsApp Number
+            </label>
+
+            <input
+                type="tel"
+                id="customer-whatsapp"
+                placeholder="+60123456789"
+                required
+            >
+
+
+            <label for="customer-instagram">
+                Instagram Handle
+            </label>
+
+            <input
+                type="text"
+                id="customer-instagram"
+                placeholder="@yourhandle"
             >
 
         </section>
@@ -1539,7 +1564,90 @@
         </a>
 
 
+        <a href="https://aetherisstaratelier.my.canva.site/menu">
+
+            ← Back to Menu
+
+        </a>
+
+
     </main>
+
+
+
+    <!-- ======================================== -->
+    <!-- SYNC ITEM FROM CANVA URL -->
+    <!-- ======================================== -->
+
+    <script>
+
+        (function syncCanvaItemToCart() {
+
+            const params =
+                new URLSearchParams(window.location.search);
+
+            const name =
+                params.get("name");
+
+            const variant =
+                params.get("variant") || "Standard";
+
+            const price =
+                parseFloat(params.get("price"));
+
+            const qty =
+                parseInt(params.get("qty"), 10) || 1;
+
+            if (!name || isNaN(price) || qty < 1) {
+
+                return;
+
+            }
+
+            const currentCart =
+                JSON.parse(localStorage.getItem("aetherisCart")) || [];
+
+            const existingIndex =
+                currentCart.findIndex(
+                    item =>
+                        item.name === name &&
+                        item.variant === variant
+                );
+
+            if (existingIndex > -1) {
+
+                currentCart[existingIndex].quantity += qty;
+
+            } else {
+
+                currentCart.push({
+
+                    name: name,
+
+                    variant: variant,
+
+                    price: price,
+
+                    quantity: qty
+
+                });
+
+            }
+
+            localStorage.setItem(
+                "aetherisCart",
+                JSON.stringify(currentCart)
+            );
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+
+        })();
+
+    </script>
 
 
 
