@@ -9,8 +9,7 @@
 // ========================================
 
 const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbxLeYlFYyyaFRz19nyUVPRm2OmULldhBOFceVDRGPuaKKWoN67atrU6wFAuKlm8WFPAQw/exec
-
+    "https://script.google.com/macros/s/AKfycbxLeYlFYyyaFRz19nyUVPRm2OmULldhBOFceVDRGPuaKKWoN67atrU6wFAuKlm8WFPAQw/exec";
 // ========================================
 // LOAD CART
 // ========================================
