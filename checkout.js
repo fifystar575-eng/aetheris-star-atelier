@@ -1,366 +1,758 @@
 // ========================================
-// AETHERIS STAR ATELIER
-// CHECKOUT + SHIPPING + ORDER SUBMISSION
+// AETHERIS STAR ATELIER - CART SYSTEM
 // ========================================
 
 
 // ========================================
-// GOOGLE APPS SCRIPT
+// LOAD SAVED CART
 // ========================================
 
-const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbywcsbDZERCbdrxIUoPDEzULVziAOflKLdOhAWEmOeiFbBR_AIKj39lyscDjrVDDJ8JpA/exec";
+let cart = [];
 
+try {
 
-// ========================================
-// LOAD CART
-// ========================================
+    cart =
+        JSON.parse(
+            localStorage.getItem("aetherisCart")
+        ) || [];
 
-const checkoutCart =
-    JSON.parse(
-        localStorage.getItem("aetherisCart")
-    ) || [];
+} catch (error) {
 
+    console.error(
+        "Cart loading error:",
+        error
+    );
 
-// ========================================
-// SHIPPING VARIABLES
-// ========================================
+    cart = [];
 
-let currentShipping = 0;
-
-let currentShippingMethod = "";
+}
 
 
 // ========================================
-// CALCULATE SUBTOTAL
+// SAVE CART
 // ========================================
 
-function calculateSubtotal() {
+function saveCart() {
 
-    return checkoutCart.reduce(
-
-        (total, item) => {
-
-            return total +
-                (
-                    item.price *
-                    item.quantity
-                );
-
-        },
-
-        0
-
+    localStorage.setItem(
+        "aetherisCart",
+        JSON.stringify(cart)
     );
 
 }
 
 
 // ========================================
-// DISPLAY CHECKOUT ITEMS
+// NORMALIZE OLD CART ITEMS
 // ========================================
+// This makes old cart items compatible
+// with the new product structure.
+// Because apparently data structures also
+// enjoy changing identities halfway through
+// a project.
 
-function displayCheckout() {
+function normalizeCartItem(item) {
 
-    const container =
-        document.getElementById(
-            "checkout-items"
-        );
-
-
-    if (!container) {
-
-        return;
-
+    if (!item) {
+        return null;
     }
 
 
-    container.innerHTML = "";
+    return {
+
+        productId:
+            item.productId ||
+            "",
+
+        productName:
+            item.productName ||
+            item.name ||
+            "Unknown Product",
+
+        name:
+            item.productName ||
+            item.name ||
+            "Unknown Product",
+
+        category:
+            item.category ||
+            "Product",
+
+        variant:
+            item.variant ||
+            "",
+
+        price:
+            Number(
+                item.price || 0
+            ),
+
+        quantity:
+            Math.max(
+                1,
+                Number(
+                    item.quantity || 1
+                )
+            ),
+
+        image:
+            item.image ||
+            ""
+
+    };
+
+}
 
 
-    if (checkoutCart.length === 0) {
+// Normalize existing cart immediately
 
-        container.innerHTML =
-            "<p>Your cart is empty ♡</p>";
+cart = cart
+    .map(normalizeCartItem)
+    .filter(function(item) {
 
-        updateTotals();
-
-        return;
-
-    }
-
-
-    checkoutCart.forEach(item => {
-
-        const itemTotal =
-            item.price *
-            item.quantity;
-
-
-        const itemElement =
-            document.createElement("div");
-
-
-        itemElement.innerHTML = `
-
-            <p>
-
-                <strong>
-                    ${item.name}
-                </strong>
-
-            </p>
-
-            <p>
-
-                Size:
-                ${item.variant}
-
-            </p>
-
-            <p>
-
-                Quantity:
-                ${item.quantity}
-
-            </p>
-
-            <p>
-
-                RM
-                ${itemTotal.toFixed(2)}
-
-            </p>
-
-            <hr>
-
-        `;
-
-
-        container.appendChild(
-            itemElement
-        );
+        return item !== null;
 
     });
 
 
-    updateTotals();
+// Save normalized cart
 
-}
-
-
-// ========================================
-// GET SELECTED COUNTRY
-// ========================================
-
-function getSelectedCountry() {
-
-    const countryElement =
-        document.getElementById(
-            "country"
-        );
-
-
-    if (!countryElement) {
-
-        return "";
-
-    }
-
-
-    return countryElement.value;
-
-}
+saveCart();
 
 
 // ========================================
-// GET SELECTED SHIPPING METHOD
+// ADD PRODUCT TO CART
 // ========================================
+// Legacy-compatible function.
+// Your new product page already handles
+// adding items directly, but this function
+// remains available for older pages.
 
-function getSelectedShippingMethod() {
+function addToCart(
+    productId,
+    variant
+) {
 
-    const shippingElement =
-        document.getElementById(
-            "shipping-method"
-        );
-
-
-    if (!shippingElement) {
-
-        return "";
-
-    }
-
-
-    return shippingElement.value;
-
-}
-
-
-// ========================================
-// UPDATE SHIPPING
-// ========================================
-
-function updateShipping() {
-
-    const country =
-        getSelectedCountry();
-
-
-    const method =
-        getSelectedShippingMethod();
-
-
-    const shippingPriceElement =
-        document.getElementById(
-            "shipping-price"
-        );
-
-
-    // ------------------------------------
-    // No country or shipping method
-    // ------------------------------------
+    // Check whether "products" exists
 
     if (
-        !country ||
-        !method
+        typeof products === "undefined"
     ) {
 
-        currentShipping = 0;
-
-        currentShippingMethod = "";
-
-
-        if (shippingPriceElement) {
-
-            shippingPriceElement.textContent =
-                "Shipping: Please choose a shipping method";
-
-        }
-
-
-        updateTotals();
+        alert(
+            "Product database is not available."
+        );
 
         return;
 
     }
 
 
-    // ------------------------------------
-    // Calculate shipping
-    // ------------------------------------
+    const product =
+        products[productId];
 
-    const shipping =
-        calculateShipping(
-            country,
-            method,
-            checkoutCart
+
+    // Product does not exist
+
+    if (!product) {
+
+        alert(
+            "Product not found."
+        );
+
+        return;
+
+    }
+
+
+    let price = 0;
+
+
+    // ====================================
+    // NEW VARIANT FORMAT
+    // ====================================
+    // [
+    //   { name: "A4", price: 20 },
+    //   { name: "A5", price: 15 }
+    // ]
+
+    if (
+        Array.isArray(
+            product.variants
+        )
+    ) {
+
+        const selectedVariant =
+            product.variants.find(
+                function(item) {
+
+                    return (
+                        String(
+                            item.name
+                        )
+                        .trim()
+                        .toLowerCase()
+                        ===
+                        String(
+                            variant
+                        )
+                        .trim()
+                        .toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (!selectedVariant) {
+
+            alert(
+                "This product variant is not available."
+            );
+
+            return;
+
+        }
+
+
+        price =
+            Number(
+                selectedVariant.price || 0
+            );
+
+    }
+
+    // ====================================
+    // OLD VARIANT FORMAT
+    // ====================================
+    // {
+    //   "A4": 20,
+    //   "A5": 15
+    // }
+
+    else if (
+        product.variants &&
+        typeof product.variants === "object"
+    ) {
+
+        price =
+            Number(
+                product.variants[variant]
+            );
+
+
+        if (
+            Number.isNaN(price)
+        ) {
+
+            alert(
+                "This product variant is not available."
+            );
+
+            return;
+
+        }
+
+    }
+
+
+    // ====================================
+    // PRODUCT NAME
+    // ====================================
+
+    const productName =
+        product.productName ||
+        product.name ||
+        "Unknown Product";
+
+
+    // ====================================
+    // PRODUCT IMAGE
+    // ====================================
+
+    let image = "";
+
+
+    if (
+        Array.isArray(
+            product.images
+        ) &&
+        product.images.length > 0
+    ) {
+
+        image =
+            product.images[0];
+
+    }
+
+
+    // ====================================
+    // CHECK EXISTING ITEM
+    // ====================================
+
+    const existingItem =
+        cart.find(
+            function(item) {
+
+                return (
+
+                    String(
+                        item.productId
+                    ) ===
+                    String(
+                        productId
+                    )
+
+                    &&
+
+                    String(
+                        item.variant || ""
+                    ) ===
+                    String(
+                        variant || ""
+                    )
+
+                );
+
+            }
         );
 
 
-    // ------------------------------------
-    // Heavy item handling
-    // ------------------------------------
+    if (existingItem) {
 
-    if (shipping === null) {
+        existingItem.quantity += 1;
 
-        currentShipping = 0;
+    } else {
 
+        cart.push({
 
-        if (shippingPriceElement) {
+            productId:
+                productId,
 
-            shippingPriceElement.textContent =
-                "Shipping: Please contact us for a shipping quote ♡";
+            productName:
+                productName,
 
-        }
+            name:
+                productName,
 
+            category:
+                product.category ||
+                "Product",
 
-        updateTotals();
+            variant:
+                variant || "",
 
-        return;
+            price:
+                price,
 
-    }
+            quantity:
+                1,
 
+            image:
+                image
 
-    // ------------------------------------
-    // Save shipping
-    // ------------------------------------
-
-    currentShipping =
-        Number(shipping);
-
-
-    currentShippingMethod =
-        method;
-
-
-    // ------------------------------------
-    // Display shipping
-    // ------------------------------------
-
-    if (shippingPriceElement) {
-
-        shippingPriceElement.textContent =
-            `Shipping: RM ${currentShipping.toFixed(2)}`;
+        });
 
     }
 
 
-    updateTotals();
+    // ====================================
+    // SAVE
+    // ====================================
+
+    saveCart();
+
+
+    // ====================================
+    // CONFIRMATION
+    // ====================================
+
+    alert(
+
+        `${productName}` +
+
+        (
+            variant
+                ? ` (${variant})`
+                : ""
+        ) +
+
+        " added to cart!"
+
+    );
+
+
+    // ====================================
+    // UPDATE DISPLAY
+    // ====================================
+
+    displayCart();
 
 }
 
 
 // ========================================
-// UPDATE TOTALS
+// DROPDOWN → ADD TO CART
 // ========================================
 
-function updateTotals() {
+function addSelectedProduct(
+    productId,
+    selectId
+) {
 
-    const subtotal =
-        calculateSubtotal();
-
-
-    const total =
-        subtotal +
-        currentShipping;
-
-
-    const subtotalElement =
+    const dropdown =
         document.getElementById(
-            "checkout-subtotal"
+            selectId
         );
 
 
-    const shippingElement =
+    if (!dropdown) {
+
+        alert(
+            "Size selector not found."
+        );
+
+        return;
+
+    }
+
+
+    const selectedVariant =
+        dropdown.value;
+
+
+    if (!selectedVariant) {
+
+        alert(
+            "Please select a variant."
+        );
+
+        return;
+
+    }
+
+
+    addToCart(
+        productId,
+        selectedVariant
+    );
+
+}
+
+
+// ========================================
+// REMOVE ITEM
+// ========================================
+
+function removeFromCart(index) {
+
+    if (
+        index < 0 ||
+        index >= cart.length
+    ) {
+
+        return;
+
+    }
+
+
+    cart.splice(
+        index,
+        1
+    );
+
+
+    saveCart();
+
+    displayCart();
+
+}
+
+
+// ========================================
+// CHANGE QUANTITY
+// ========================================
+
+function changeQuantity(
+    index,
+    amount
+) {
+
+    if (
+        !cart[index]
+    ) {
+
+        return;
+
+    }
+
+
+    cart[index].quantity =
+        Number(
+            cart[index].quantity || 1
+        ) + Number(amount);
+
+
+    // Remove item when quantity
+    // reaches zero
+
+    if (
+        cart[index].quantity <= 0
+    ) {
+
+        cart.splice(
+            index,
+            1
+        );
+
+    }
+
+
+    saveCart();
+
+    displayCart();
+
+}
+
+
+// ========================================
+// DISPLAY CART
+// ========================================
+
+function displayCart() {
+
+    const cartContainer =
         document.getElementById(
-            "checkout-shipping"
+            "cart-items"
         );
 
 
     const totalElement =
         document.getElementById(
-            "checkout-total"
+            "cart-total"
         );
 
 
-    if (subtotalElement) {
+    // Not on cart page
 
-        subtotalElement.textContent =
-            subtotal.toFixed(2);
+    if (!cartContainer) {
 
-    }
-
-
-    if (shippingElement) {
-
-        shippingElement.textContent =
-            currentShipping.toFixed(2);
+        return;
 
     }
 
 
-    if (totalElement) {
+    cartContainer.innerHTML = "";
+
+
+    let total = 0;
+
+
+    // ====================================
+    // EMPTY CART
+    // ====================================
+
+    if (
+        cart.length === 0
+    ) {
+
+        cartContainer.innerHTML = `
+
+            <p>
+                Your cart is empty ♡
+            </p>
+
+        `;
+
+
+        if (totalElement) {
+
+            totalElement.textContent =
+                "0.00";
+
+        }
+
+
+        return;
+
+    }
+
+
+    // ====================================
+    // DISPLAY EACH ITEM
+    // ====================================
+
+    cart.forEach(
+        function(
+            item,
+            index
+        ) {
+
+            // Normalize again in case
+            // an old item slipped through
+
+            item =
+                normalizeCartItem(
+                    item
+                );
+
+
+            const itemTotal =
+                Number(
+                    item.price
+                ) *
+                Number(
+                    item.quantity
+                );
+
+
+            total +=
+                itemTotal;
+
+
+            const itemElement =
+                document.createElement(
+                    "div"
+                );
+
+
+            itemElement.className =
+                "cart-item";
+
+
+            // ====================================
+            // IMAGE
+            // ====================================
+
+            let imageHTML = "";
+
+
+            if (
+                item.image
+            ) {
+
+                imageHTML = `
+
+                    <img
+                        src="${convertDriveUrl(item.image)}"
+                        alt="${escapeHTML(item.productName)}"
+                        class="cart-item-image"
+                        onerror="this.style.display='none';"
+                    >
+
+                `;
+
+            }
+
+
+            // ====================================
+            // ITEM HTML
+            // ====================================
+
+            itemElement.innerHTML = `
+
+                ${imageHTML}
+
+                <div class="cart-item-info">
+
+                    <h3>
+                        ${escapeHTML(
+                            item.productName
+                        )}
+                    </h3>
+
+
+                    ${
+                        item.variant
+                            ? `
+                                <p>
+                                    Size:
+                                    <strong>
+                                        ${escapeHTML(
+                                            item.variant
+                                        )}
+                                    </strong>
+                                </p>
+                            `
+                            : ""
+                    }
+
+
+                    <p>
+                        Price:
+                        RM
+                        ${Number(
+                            item.price
+                        ).toFixed(2)}
+                    </p>
+
+
+                    <div>
+
+                        <button
+                            type="button"
+                            onclick="changeQuantity(${index}, -1)"
+                        >
+                            −
+                        </button>
+
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+
+                        <button
+                            type="button"
+                            onclick="changeQuantity(${index}, 1)"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <p>
+
+                        Item total:
+
+                        <strong>
+                            RM
+                            ${itemTotal.toFixed(2)}
+                        </strong>
+
+                    </p>
+
+
+                    <button
+                        type="button"
+                        onclick="removeFromCart(${index})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+                <hr>
+
+            `;
+
+
+            cartContainer.appendChild(
+                itemElement
+            );
+
+        }
+    );
+
+
+    // ====================================
+    // TOTAL
+    // ====================================
+
+    if (
+        totalElement
+    ) {
 
         totalElement.textContent =
             total.toFixed(2);
@@ -371,430 +763,128 @@ function updateTotals() {
 
 
 // ========================================
-// CREATE ORDER ITEMS TEXT
+// ESCAPE HTML
 // ========================================
+// Prevent product names from breaking
+// the cart HTML.
 
-function createItemsDescription() {
+function escapeHTML(value) {
 
-    return checkoutCart
-        .map(item => {
-
-            return `${item.name} | ${item.variant} | Qty: ${item.quantity} | RM ${item.price.toFixed(2)}`;
-
-        })
-        .join(" || ");
+    return String(
+        value || ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
 
 }
 
 
 // ========================================
-// PLACE ORDER
+// GOOGLE DRIVE IMAGE URL CONVERTER
 // ========================================
 
-document
-    .getElementById("place-order")
-    .addEventListener(
-        "click",
-        async function () {
-
-
-            // --------------------------------
-            // CUSTOMER INFORMATION
-            // --------------------------------
-
-            const name =
-                document
-                    .getElementById(
-                        "customer-name"
-                    )
-                    .value
-                    .trim();
-
-
-            const email =
-                document
-                    .getElementById(
-                        "customer-email"
-                    )
-                    .value
-                    .trim();
-
+function convertDriveUrl(url) {
 
-            const phone =
-                document
-                    .getElementById(
-                        "customer-phone"
-                    )
-                    .value
-                    .trim();
+    if (!url) {
 
+        return "";
 
-            // --------------------------------
-            // SHIPPING INFORMATION
-            // --------------------------------
+    }
 
-            const address =
-                document
-                    .getElementById(
-                        "address"
-                    )
-                    .value
-                    .trim();
 
+    const text =
+        String(url).trim();
 
-            const city =
-                document
-                    .getElementById(
-                        "city"
-                    )
-                    .value
-                    .trim();
 
+    // /file/d/FILE_ID/
 
-            const state =
-                document
-                    .getElementById(
-                        "state"
-                    )
-                    .value
-                    .trim();
+    let match =
+        text.match(
+            /\/file\/d\/([a-zA-Z0-9_-]+)/
+        );
 
 
-            const postcode =
-                document
-                    .getElementById(
-                        "postcode"
-                    )
-                    .value
-                    .trim();
+    if (
+        match &&
+        match[1]
+    ) {
 
+        return (
+            "https://drive.google.com/thumbnail?id=" +
+            match[1] +
+            "&sz=w1600"
+        );
 
-            const country =
-                document
-                    .getElementById(
-                        "country"
-                    )
-                    .value;
+    }
 
 
-            // --------------------------------
-            // PAYMENT METHOD
-            // --------------------------------
+    // ?id=FILE_ID
 
-            const payment =
-                document.querySelector(
-                    'input[name="payment"]:checked'
-                );
+    match =
+        text.match(
+            /[?&]id=([a-zA-Z0-9_-]+)/
+        );
 
 
-            // --------------------------------
-            // VALIDATION
-            // --------------------------------
+    if (
+        match &&
+        match[1]
+    ) {
 
-            if (
-                !name ||
-                !email ||
-                !phone ||
-                !address ||
-                !city ||
-                !state ||
-                !postcode ||
-                !country
-            ) {
+        return (
+            "https://drive.google.com/thumbnail?id=" +
+            match[1] +
+            "&sz=w1600"
+        );
 
-                alert(
-                    "Please complete all shipping information."
-                );
+    }
 
-                return;
 
-            }
+    // Already thumbnail URL
 
+    if (
+        text.includes(
+            "drive.google.com/thumbnail"
+        )
+    ) {
 
-            if (!currentShippingMethod) {
+        return text;
 
-                alert(
-                    "Please choose a shipping method."
-                );
+    }
 
-                return;
 
-            }
+    return text;
 
-
-            if (!payment) {
-
-                alert(
-                    "Please choose a payment method."
-                );
-
-                return;
-
-            }
-
-
-            if (checkoutCart.length === 0) {
-
-                alert(
-                    "Your cart is empty ♡"
-                );
-
-                return;
-
-            }
-
-
-            // --------------------------------
-            // CALCULATE FINAL TOTAL
-            // --------------------------------
-
-            const subtotal =
-                calculateSubtotal();
-
-
-            const total =
-                subtotal +
-                currentShipping;
-
-
-            // --------------------------------
-            // CREATE ORDER ID
-            // --------------------------------
-
-            const orderId =
-                "ASA-" +
-                Date.now();
-
-
-            // --------------------------------
-            // CREATE ORDER
-            // --------------------------------
-
-            const order = {
-
-                orderId: orderId,
-
-                date:
-                    new Date().toLocaleString(),
-
-                customerName:
-                    name,
-
-                email:
-                    email,
-
-                phone:
-                    phone,
-
-                address:
-                    address,
-
-                city:
-                    city,
-
-                state:
-                    state,
-
-                postcode:
-                    postcode,
-
-                country:
-                    country,
-
-                items:
-                    createItemsDescription(),
-
-                subtotal:
-                    subtotal.toFixed(2),
-
-                shipping:
-                    currentShipping.toFixed(2),
-
-                shippingMethod:
-                    currentShippingMethod,
-
-                total:
-                    total.toFixed(2),
-
-                currency:
-                    "MYR",
-
-                paymentMethod:
-                    payment.value,
-
-                paymentStatus:
-                    "Pending",
-
-                orderStatus:
-                    "New"
-
-            };
-
-
-            // --------------------------------
-            // SHOW PROCESSING
-            // --------------------------------
-
-            const button =
-                document.getElementById(
-                    "place-order"
-                );
-
-
-            button.disabled = true;
-
-
-            button.textContent =
-                "Sending Order... ♡";
-
-
-            try {
-
-
-                // --------------------------------
-                // SEND TO GOOGLE SHEETS
-                // --------------------------------
-
-                const response =
-                    await fetch(
-                        GOOGLE_SCRIPT_URL,
-                        {
-
-                            method: "POST",
-
-                            body:
-                                JSON.stringify(
-                                    order
-                                )
-
-                        }
-                    );
-
-
-                const result =
-                    await response.json();
-
-
-                // --------------------------------
-                // SUCCESS
-                // --------------------------------
-
-                if (result.success) {
-
-
-                    // Save order locally
-
-                    localStorage.setItem(
-
-                        "aetherisCurrentOrder",
-
-                        JSON.stringify(
-                            order
-                        )
-
-                    );
-
-
-                    console.log(
-                        "Order submitted:",
-                        order
-                    );
-
-
-                    // --------------------------------
-                    // GO TO PAYMENT
-                    // --------------------------------
-
-                    window.location.href =
-                        "payment.html";
-
-
-                }
-
-                else {
-
-
-                    throw new Error(
-
-                        result.error ||
-                        "Order submission failed."
-
-                    );
-
-                }
-
-
-            }
-
-            catch (error) {
-
-
-                console.error(
-                    "Order submission error:",
-                    error
-                );
-
-
-                alert(
-                    "Something went wrong while submitting your order. Please try again."
-                );
-
-
-                button.disabled = false;
-
-
-                button.textContent =
-                    "✦ Continue to Payment ✦";
-
-            }
-
-        }
-    );
+}
 
 
 // ========================================
-// SHIPPING EVENT LISTENERS
+// LOAD CART WHEN PAGE OPENS
 // ========================================
 
 document.addEventListener(
     "DOMContentLoaded",
-    function () {
+    function() {
 
-
-        const countryElement =
-            document.getElementById(
-                "country"
-            );
-
-
-        const shippingElement =
-            document.getElementById(
-                "shipping-method"
-            );
-
-
-        if (countryElement) {
-
-            countryElement.addEventListener(
-                "change",
-                updateShipping
-            );
-
-        }
-
-
-        if (shippingElement) {
-
-            shippingElement.addEventListener(
-                "change",
-                updateShipping
-            );
-
-        }
-
-
-        displayCheckout();
-
+        displayCart();
 
     }
 );
