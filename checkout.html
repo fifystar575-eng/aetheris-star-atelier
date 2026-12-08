@@ -1586,11 +1586,14 @@
             const params =
                 new URLSearchParams(window.location.search);
 
+            const productId =
+                (params.get("id") || "").trim();
+
             const name =
-                params.get("name");
+                (params.get("name") || "").trim();
 
             const variant =
-                params.get("variant") || "Standard";
+                (params.get("variant") || "Standard").trim();
 
             const price =
                 parseFloat(params.get("price"));
@@ -1604,23 +1607,51 @@
 
             }
 
-            const currentCart =
-                JSON.parse(localStorage.getItem("aetherisCart")) || [];
+            let currentCart = [];
+
+            try {
+
+                currentCart =
+                    JSON.parse(localStorage.getItem("aetherisCart")) || [];
+
+            } catch (e) {
+
+                currentCart = [];
+
+            }
 
             const existingIndex =
                 currentCart.findIndex(
-                    item =>
-                        item.name === name &&
-                        item.variant === variant
+                    function(item) {
+
+                        const itemTitle =
+                            item.productName || item.name || "";
+
+                        return (
+                            itemTitle === name &&
+                            (item.variant || "") === variant
+                        );
+
+                    }
                 );
 
             if (existingIndex > -1) {
 
                 currentCart[existingIndex].quantity += qty;
 
+                if (productId && !currentCart[existingIndex].productId) {
+
+                    currentCart[existingIndex].productId = productId;
+
+                }
+
             } else {
 
                 currentCart.push({
+
+                    productId: productId,
+
+                    productName: name,
 
                     name: name,
 
@@ -1656,8 +1687,6 @@
     <!-- ======================================== -->
 
     <script src="products.js"></script>
-
-    <script src="cart.js"></script>
 
     <script src="shipping.js"></script>
 
